@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root {
+  --parchment: #f6f6f2;
+  --ledger: #ecece5;
+  --rule: #d5d7d2;
+  --navy: #0b1a2f;
+  --slate-blue: #4b647d;
+  --steel-blue: #1f4e8c;
+  --botanical: #1b6b50;
+}
+
+@theme inline {
+  --color-parchment: var(--parchment);
+  --color-ledger: var(--ledger);
+  --color-rule: var(--rule);
+  --color-navy: var(--navy);
+  --color-slate-blue: var(--slate-blue);
+  --color-steel-blue: var(--steel-blue);
+  --color-botanical: var(--botanical);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--parchment);
+  color: var(--navy);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--parchment);
+  color: var(--navy);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--navy);
+  color: var(--parchment);
+}
+
+:focus-visible {
+  outline: 2px solid var(--steel-blue);
+  outline-offset: 2px;
+}
+
+.ledger-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 26, 47, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 26, 47, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
